@@ -8,6 +8,22 @@
 <body>
 <script src='https://cdn.jotfor.ms/agent/embedjs/01a26f7859c0700084e6253cb195e12dd31d/embed.js'>
 </script>
+<script>
+(function () {
+  const STORAGE_KEY = "website_visitor_id";
+
+  let visitorId = localStorage.getItem(STORAGE_KEY);
+
+  if (!visitorId) {
+    visitorId = crypto.randomUUID();
+    localStorage.setItem(STORAGE_KEY, visitorId);
+  }
+
+  window.websiteVisitor = {
+    id: visitorId
+  };
+})();
+</script>
 <p>Hope you like the AI helper<p>
 </body>
 </html>
